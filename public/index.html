@@ -154,8 +154,8 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
   // De onde a pessoa veio (ex.: ?funil=bio no link da bio do Instagram); padrão "vsl" (17/11/2026).
   var qsFunil=new URLSearchParams(location.search).get('funil');
   var FUNIL=/^[a-z0-9_-]{2,20}$/i.test(qsFunil||'')?qsFunil:'vsl';
-  var PL={pro:{api:'individual',nome:'PRO individual',mes:'R$ 89,90',mesDe:'R$ 249,90',desc:'64',pixMes:'R$ 99,90',ano:'R$ 799',anoMes:'R$ 66,58',eco:'Economize R$ 279,80'},
-    equipe:{api:'equipe',nome:'PRO Equipe',mes:'R$ 119,90',mesDe:'R$ 349,90',desc:'66',pixMes:'R$ 129,90',ano:'R$ 1.099',anoMes:'R$ 91,58',eco:'Economize R$ 339,80'}};
+  var PL={pro:{api:'individual',nome:'PRO individual',mes:'R$ 89,90',mesDe:'R$ 249,90',desc:'64',pixMes:'R$ 99,90',ano:'R$ 657',anoMes:'R$ 54,75',eco:'Economize R$ 421,80'},
+    equipe:{api:'equipe',nome:'PRO Equipe',mes:'R$ 119,90',mesDe:'R$ 349,90',desc:'66',pixMes:'R$ 129,90',ano:'R$ 997',anoMes:'R$ 83,08',eco:'Economize R$ 441,80'}};
   var pg=document.getElementById('pg'),pgIn=document.getElementById('pg-in'),plAtual='equipe',foco=null;
   function paga(plano,metodo,periodo,b){if(b.dataset.ab)return;
     var t=b.innerHTML,qs=new URLSearchParams(location.search),utm={};
