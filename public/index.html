@@ -56,7 +56,8 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
 .plan ul li{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13.5px}
 .plan ul li::before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(47,128,237,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F80ED' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat;flex:none}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;color:var(--mu2);font-size:12.5px;text-align:center}
-.scarcity{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:14px auto 0;padding:11px 18px;border-radius:999px;background:linear-gradient(90deg,#8E0B1F,#C8102E);color:#fff;font-weight:800;font-size:13.5px;text-align:center}
+.garantia{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;margin:14px auto 0;padding:10px 18px;border-radius:999px;background:rgba(47,128,237,.1);border:1px solid var(--ln2);color:#DCE8FB;font-weight:600;font-size:13.5px;text-align:center}
+.garantia b{color:var(--au2)}
 .lock{display:block;font-size:12.5px;font-weight:700;color:var(--au2);margin-top:-2px}
 
 /* janela de pagamento */
@@ -73,10 +74,11 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
 .pg-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px 16px 16px;border-radius:18px;border:1.5px solid var(--au);background:rgba(47,128,237,.1)}
 .pg-card>em{position:absolute;top:-10px;left:16px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#5B9DFF,#1C5FD6);color:#FFFFFF}
 .pg-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.pg-h>b{font-size:16px}.pg-h span b{font-size:26px;color:var(--au2)}.pg-h small{font-size:12px;color:var(--mu)}
+.pg-h span{white-space:nowrap}.pg-h>b{min-width:0}
+@media(max-width:420px){.pg-h span b{font-size:23px}.pg-go{font-size:15.5px;padding:15px 12px}}
 .pg-card p{margin:0;font-size:13.5px;line-height:1.45;color:#DCDAD3}
 .pg-card .lock{display:block;font-size:12.5px;font-weight:700;color:var(--au2);margin-top:-2px}
 .pg-card .cancela{display:block;font-size:13.5px;font-weight:700;color:var(--tx);margin-top:2px}
-.pg-pix .lock2{display:block;font-size:12.5px;font-weight:700;color:#FF8A8A}
 .pg-pix{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;border:1px solid var(--ln2);background:var(--bg2)}
 .pg-pix .pg-h>b{display:flex;align-items:center;gap:6px}
 .pg-go{width:100%;font-size:17px;padding:17px}
@@ -91,15 +93,15 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
 
 <div class="w">
   <h1>Escolha o seu plano</h1>
-  <p class="sub">Black Friday: acesso liberado na hora. Cartão ou Pix.</p>
-  <div class="scarcity">⚠️ Restam apenas <b>4 últimos acessos</b> com o preço de Black Friday</div>
+  <p class="sub">Acesso liberado na hora, direto no seu e-mail. Cartão ou Pix.</p>
+  <div class="garantia">🛡️ <span><b>7 dias de garantia:</b> não gostou, devolvemos 100% do seu dinheiro</span></div>
 </div>
 
 <div class="w plans">
   <div class="plan">
     <h3>PRO</h3>
     <p class="ds">Para o dono que orça e vende sozinho. 1 celular + 1 computador.</p>
-    <span class="pg-badge">BLACK FRIDAY · 64% OFF</span>
+    <span class="pg-badge">64% OFF</span>
     <div class="pr"><small class="pg-de">R$ 249,90</small><b>R$ 89,90</b><span>/mês</span></div>
     <span class="lock">🔒 Preço travado para sempre enquanto você continuar assinando</span>
     <p class="eq">Menos de R$ 3 por dia</p>
@@ -123,12 +125,12 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
     <span class="bdg">🔥 MAIS ESCOLHIDO</span>
     <h3>PRO Equipe</h3>
     <p class="ds">Para a vidraçaria que já tem equipe e quer vender mais, mais rápido.</p>
-    <span class="pg-badge">BLACK FRIDAY · 66% OFF</span>
+    <span class="pg-badge">66% OFF</span>
     <div class="pr"><small class="pg-de">R$ 349,90</small><b>R$ 119,90</b><span>/mês</span></div>
     <span class="lock">🔒 Preço travado para sempre enquanto você continuar assinando</span>
     <p class="eq">Toda a equipe no mesmo app, por menos de R$ 4 por dia</p>
     <ul>
-      <li><b>Tudo do plano PRO</b> (projetos prontos, 3D, orçamento, corte, desenho técnico, tudo)</li>
+      <li><span><b style="color:var(--tx)">Tudo do plano PRO</b> (projetos prontos, 3D, orçamento, corte, desenho técnico, tudo)</span></li>
       <li>Aparelhos ilimitados — sem pagar por aparelho a mais</li>
       <li>Acesso próprio para cada funcionário</li>
       <li>Obras e projetos compartilhados com toda a equipe</li>
@@ -165,15 +167,14 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
   function desenha(){var P=PL[plAtual];
     pgIn.innerHTML='<button class="pg-x" type="button" data-pg="fechar" aria-label="Fechar">×</button>'
      +'<div class="pg-sel" id="pg-sel">Escolha o plano</div><div class="pg-seg" role="group" aria-label="Plano"><button type="button" data-pg="p-equipe" aria-pressed="'+(plAtual==='equipe')+'">PRO Equipe<small>Toda a equipe</small></button><button type="button" data-pg="p-pro" aria-pressed="'+(plAtual==='pro')+'">PRO individual<small>1 celular + 1 computador</small></button></div>'
-     +'<span class="pg-badge">BLACK FRIDAY · '+P.desc+'% OFF</span>'
+     +'<span class="pg-badge">'+P.desc+'% OFF</span>'
      +'<div class="pg-card"><em>Melhor preço</em><div class="pg-h"><b>Cartão de crédito</b><span><small class="pg-de">'+P.mesDe+'</small><b>'+P.mes+'</b><small>/mês</small></span></div>'
      +'<span class="lock">🔒 Preço travado para sempre enquanto você continuar assinando</span>'
      +'<span class="cancela">Cancele quando quiser</span>'
      +'<button class="btn btn-au pg-go" type="button" data-pg="cartao">ASSINAR NO CARTÃO · '+P.mes+'/mês</button></div>'
      +(PIX_ON?'<div class="pg-pix"><div class="pg-h"><b>💠 Pix</b><span><b>'+P.pixMes+'</b><small>/mês</small></span></div>'
-       +'<span class="lock2">⚠️ Preço de Black Friday só neste mês</span>'
        +'<button class="btn btn-gh pg-go" type="button" data-pg="pix1">ASSINAR NO PIX · '+P.pixMes+'/mês</button></div>':'')
-     +'<div class="pg-pix" style="border-color:var(--au)"><span class="pg-badge">🔥 BLACK FRIDAY · ANUAL</span>'
+     +'<div class="pg-pix" style="border-color:var(--au)"><span class="pg-badge">💰 MAIS ECONÔMICO · ANUAL</span>'
        +'<div class="pg-h"><b>Pague o ano todo de uma vez</b><span><b>'+P.ano+'</b></span></div>'
        +'<p style="margin:0;font-size:12.5px;color:var(--mu)">Sai por '+P.anoMes+'/mês · '+P.eco+' · pagamento à vista, sem parcelar</p>'
        +'<button class="btn btn-au pg-go" type="button" data-pg="anual">PAGAR NO CARTÃO · '+P.ano+'</button>'
