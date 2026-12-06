@@ -156,7 +156,7 @@ h1{text-align:center;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spaci
   var pg=document.getElementById('pg'),pgIn=document.getElementById('pg-in'),plAtual='equipe',foco=null;
   function paga(plano,metodo,periodo,b){if(b.dataset.ab)return;
     var t=b.innerHTML,qs=new URLSearchParams(location.search),utm={};
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(function(k){var v=qs.get(k);if(v)utm[k]=v;});
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(function(k){var v=qs.get(k);if(v)utm[k]=v;});if(!utm.src&&/^v3_/.test(String(window.radarVt||'')))utm.src=String(window.radarVt);
     b.dataset.ab='1';b.innerHTML='Abrindo o pagamento…';var volta=function(){b.innerHTML=t;delete b.dataset.ab;};
     fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({plano:PL[plano].api,metodo:metodo,periodo:periodo,utm:utm,funil:FUNIL})})
       .then(function(r){return r.json();}).then(function(j){if(j&&j.url){location.href=j.url;setTimeout(volta,8000);}else{volta();}})
