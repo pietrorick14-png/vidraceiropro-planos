@@ -50,11 +50,20 @@
     var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     try {
       var u = new URL(a.href, location.href);
-      if (!(u.hostname === ROOT || u.hostname.slice(-ROOT.length - 1) === '.' + ROOT || /stripe\.com$/.test(u.hostname))) return;
+      var hot = /(^|\.)hotmart\.com$/.test(u.hostname);
+      if (!(hot || u.hostname === ROOT || u.hostname.slice(-ROOT.length - 1) === '.' + ROOT || /stripe\.com$/.test(u.hostname))) return;
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (s[k] && !u.searchParams.get(k)) u.searchParams.set(k, s[k]); });
+      // Hotmart devolve no webhook só src/sck/xcod: sck leva "anúncio|ID::rd_visita::fbclid" (liga a venda ao anúncio e à visita)
+      if (hot) { if (s.utm_content) u.searchParams.set('sck', s.utm_content); else u.searchParams.set('sck', 'rd_' + sid); if (s.utm_source) u.searchParams.set('src', s.utm_source); if (s.utm_term) u.searchParams.set('xcod', s.utm_term); checkout(); }
       a.href = u.toString();
     } catch (x) {}
   }, true);
+  // botões que abrem o checkout da Hotmart por script (window.open / location): também passam pelo radarHotmart(url)
+  window.radarHotmart = function (url) { try { var u = new URL(url); if (s.utm_content) u.searchParams.set('sck', s.utm_content); else u.searchParams.set('sck', 'rd_' + sid); if (s.utm_source) u.searchParams.set('src', s.utm_source); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (s[k]) u.searchParams.set(k, s[k]); }); checkout(); return u.toString(); } catch (e) { return url; } };
+  // 12/12: conta a visita da página no Radar (aba Funis): só o endereço e se veio de anúncio
+  // não conta quando a página abre dentro de outra (ex.: prévia na aba Funis do Radar)
+  var noTopo = true; try { noTopo = window.top === window; } catch (e) { noTopo = false; }
+  if (noTopo) try { var pvb = JSON.stringify({ u: location.origin + location.pathname, ad: novo.utm_source || novo.fbclid ? 1 : 0 }); if (!(navigator.sendBeacon && navigator.sendBeacon(R + '/pv', new Blob([pvb], { type: 'text/plain' })))) fetch(R + '/pv', { method: 'POST', body: pvb, mode: 'no-cors', keepalive: true }); } catch (e) {}
   // pixel da Meta
   if (PX.length) {
     !function (f, b, e, v, n, t, x) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; x = b.getElementsByTagName(e)[0]; x.parentNode.insertBefore(t, x); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
@@ -63,10 +72,12 @@
   }
   // clique em comprar (a página chama a função compra-site): InitiateCheckout + avisa o Radar
   var avisado = 0;
+  // data-sem-ic: o checkout (ex.: pixel da própria Hotmart) já manda o InitiateCheckout para a Meta; o Radar só grava a visita
+  var SEMIC = !!(S && S.hasAttribute('data-sem-ic'));
   function checkout() {
     if (Date.now() - avisado < 3000) return; avisado = Date.now();
-    var eid = 'ic_' + sid + '_' + Date.now(); // o mesmo id vai pelo navegador e pelo servidor (a Meta junta e não conta em dobro)
-    PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: 'BRL' }, { eventID: eid }); } catch (e) {} });
+    var eid = SEMIC ? undefined : 'ic_' + sid + '_' + Date.now(); // o mesmo id vai pelo navegador e pelo servidor (a Meta junta e não conta em dobro)
+    if (!SEMIC) PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: 'BRL' }, { eventID: eid }); } catch (e) {} });
     try {
       var body = JSON.stringify({ sid: sid, fbp: gc('_fbp'), fbc: gc('_fbc'), url: location.href.split('?')[0], utm: s, eid: eid, px: PX, vt: vt || undefined });
       if (!(navigator.sendBeacon && navigator.sendBeacon(R + '/c', new Blob([body], { type: 'text/plain' })))) fetch(R + '/c', { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
